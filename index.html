@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayzina Gâteaux | L'Excellence de la Pâte Artisanale</title>
+    <meta name="description" content="Découvrez Mayzina Gâteaux, l'excellence artisanale des fonds de tartes. Sablés traditionnels, zestes de citron, curcuma et plus.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --brand-red: #630000;
+            --brand-gold: #EACF92;
+            --brand-cream: #FCFBF7;
+            --brand-dark: #121212;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden; 
+        }
+        
+        .font-serif { 
+            font-family: 'Cormorant Garamond', serif; 
+        }
+        
+        .font-arabic { 
+            font-family: 'Amiri', serif; 
+        }
+        
+        .variation-img {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 1.2s ease-out;
+            transform: scale(1.1);
+        }
+        
+        .variation-img.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+        }
+        
+        .var-selector-btn {
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .var-selector-btn.active {
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+        }
+        
+        .scrolled {
+            background: rgba(252, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .texture-paper {
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+        }
+        
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        [dir="rtl"] #mobile-menu { 
+            transform: translateX(-100%); 
+        }
+        
+        [dir="rtl"] #mobile-menu.open { 
+            transform: translateX(0); 
+        }
+
+        body.font-arabic h1, 
+        body.font-arabic h2, 
+        body.font-arabic h3, 
+        body.font-arabic .font-serif {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--brand-cream);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--brand-red);
+        }
+
+        ::selection {
+            background: var(--brand-red);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FCFBF7] text-[#1a1a1a]" id="body-main" dir="rtl">
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center p-8 md:hidden">
+        <button id="close-menu" class="absolute top-8 right-8 text-black"><i data-lucide="x" class="w-8 h-8"></i></button>
+        <div class="space-y-8 text-center">
+            <a href="#heritage" class="block text-2xl font-serif" data-t="nav_heritage">تراثنا</a>
+            <a href="#catalogue" class="block text-2xl font-serif" data-t="nav_catalogue">المجموعة</a>
+            <a href="#process" class="block text-2xl font-serif" data-t="nav_process">خبرتنا</a>
+            <a href="#contact" class="block text-2xl font-serif bg-black text-white px-8 py-3" data-t="nav_order">طلب الآن</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 px-6 py-8" id="main-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex-shrink-0">
+                <img src="https://r2-bucket.flowith.net/f/37fca580388d3d45/logo_myzina%25402000x732.png" alt="Mayzina Gâteaux" class="h-12 md:h-16 transition-all duration-500" id="nav-logo">
+            </a>
+            <div class="hidden md:flex space-x-10 items-center text-[10px] tracking-[0.3em] uppercase font-semibold">
+                <a href="#heritage" data-t="nav_heritage" class="hover:text-[#630000] transition-colors">تراثنا</a>
+                <a href="#catalogue" data-t="nav_catalogue" class="hover:text-[#630000] transition-colors">المجموعة</a>
+                <button id="lang-toggle" class="px-3 py-1 border border-black/10 rounded-full hover:bg-black hover:text-white transition-all">
+                    <span id="lang-label">AR / FR</span>
+                </button>
+                <a href="#contact" data-t="nav_order" class="bg-[#630000] text-white px-8 py-3 rounded-sm hover:bg-black transition-all shadow-lg">طلب الآن</a>
+            </div>
+            <div class="flex items-center space-x-4 md:hidden">
+                <button id="lang-toggle-mobile" class="text-[10px] font-bold border border-black/20 px-2 py-1">FR</button>
+                <button class="text-black" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0" id="hero-bg">
+            <img src="https://r2-bucket.flowith.net/f/087e4235bf2b20c7/photo_2026-02-25_06-23-10%2540864x1184.jpg" alt="Artisanat" class="w-full h-full object-cover brightness-[0.4]">
+        </div>
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl opacity-0 translate-y-10" id="hero-content">
+            <span class="block text-xs md:text-sm tracking-[0.5em] uppercase mb-8 font-light text-[#EACF92]" data-t="hero_subtitle">دار تأسست على التميز</span>
+            <h1 class="font-serif text-5xl md:text-8xl mb-8 tracking-tight leading-[1.1]" data-t="hero_title">فن العجينة <br><span class="italic text-[#EACF92]">الراقية</span></h1>
+            <p class="text-lg md:text-xl mb-12 font-light tracking-wide max-w-2xl mx-auto opacity-80 leading-relaxed" data-t="hero_desc">قواعد تارت استثنائية، مصنوعة يدوياً لأمهر صانعي الحلويات.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <a href="#catalogue" data-t="hero_cta" class="px-12 py-5 bg-white text-black font-semibold rounded-sm hover:bg-[#630000] hover:text-white transition-all transform">اكتشف المجموعة</a>
+            </div>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/40 animate-bounce">
+            <i data-lucide="arrow-down" class="w-6 h-6"></i>
+        </div>
+    </header>
+
+    <!-- Presentation -->
+    <section id="heritage" class="py-32 px-6 texture-paper">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="relative reveal-left">
+                <div class="aspect-[4/5] overflow-hidden shadow-2xl">
+                    <img src="https://r2-bucket.flowith.net/f/fb310e0940dbf66d/Firefly_GeminiFlash_la_patte_de_fond_de_tarte_au_citron_parfum_de_la_patte_sans_fourrage_558707%2540864x1184.png" alt="Savoir-faire" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-[#630000]/10 -z-10 rounded-full blur-3xl"></div>
+            </div>
+            <div class="reveal-right">
+                <span class="text-[#630000] font-bold tracking-[0.3em] uppercase text-xs block mb-6" data-t="heritage_tag">الأصالة والدقة</span>
+                <h2 class="font-serif text-4xl md:text-6xl mb-10 leading-[1.2]" data-t="heritage_title">سر محفوظ <br>بين <span class="italic text-[#630000]">الحبوب والماء</span>.</h2>
+                <div class="space-y-8 text-lg text-gray-700 leading-relaxed font-light">
+                    <p data-t="heritage_p1">في ميزينا ، نؤمن بأن الكمال يكمن في التوازن. كل قاعدة تارت هي وعد يتحقق: قرمشة لا تضاهى تفسح المجال لرقة الزبدة.</p>
+                    <p data-t="heritage_p2">يختار حرفيونا كل مكون بدقة هوسية، مع تفضيل المواد الخام النقية.</p>
+                </div>
+                <div class="mt-16 pt-10 border-t border-gray-200 grid grid-cols-2 gap-8">
+                    <div>
+                        <span class="text-3xl font-serif text-[#630000]" data-t="stat1_val">النقاء</span>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 mt-2" data-t="stat1_label">صفر إضافات كيميائية</p>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-serif text-[#630000]" data-t="stat2_val">الصبر</span>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 mt-2" data-t="stat2_label">راحة العجين لمدة 24 ساعة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue -->
+    <section id="catalogue" class="py-32 bg-[#121212] text-white">
+        <div class="max-w-7xl mx-auto px-6 mb-20 text-center">
+            <span class="text-[#EACF92] text-xs uppercase tracking-[0.4em] mb-4 block" data-t="cat_tag">تنويعات شهية</span>
+            <h2 class="font-serif text-5xl md:text-7xl mb-8" data-t="cat_title">المجموعة</h2>
+            <div class="h-1 w-20 bg-[#630000] mx-auto"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="relative aspect-[4/5] bg-neutral-900 overflow-hidden shadow-2xl" id="variation-images">
+                <!-- Images will be injected here -->
+            </div>
+
+            <div class="space-y-12">
+                <div id="variation-content" class="min-h-[400px]">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 id="var-title" class="font-serif text-4xl md:text-6xl text-[#EACF92]"></h3>
+                        <div class="text-right">
+                            <span id="var-price" class="block text-2xl font-serif text-white"></span>
+                            <span id="var-size" class="block text-[10px] uppercase tracking-widest text-gray-500"></span>
+                        </div>
+                    </div>
+                    <p id="var-desc" class="text-lg text-gray-400 mb-10 leading-relaxed font-light italic"></p>
+                    
+                    <div class="space-y-6">
+                        <h4 class="uppercase tracking-[0.2em] text-[10px] font-bold text-[#630000] border-l-2 border-[#630000] pl-4" data-t="composition_title">المكونات</h4>
+                        <ul id="var-ingredients" class="grid grid-cols-2 gap-4">
+                            <!-- Ingredients will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 md:grid-cols-5 gap-2" id="variation-selectors">
+                    <!-- Selectors will be injected here -->
+                </div>
+
+                <div class="pt-8">
+                    <a href="#contact" data-t="quote_btn" class="inline-block w-full text-center py-5 bg-[#630000] text-white font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-all">اطلب هذا النوع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="reveal-up text-center">
+                    <div class="w-16 h-16 bg-[#FCFBF7] rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
+                        <i data-lucide="feather" class="text-[#630000]"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4" data-t="q1_title">خفة غير مسبوقة</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed" data-t="q1_desc">توريق متقن يذوب حرفياً في الفم.</p>
+                </div>
+                <div class="reveal-up text-center">
+                    <div class="w-16 h-16 bg-[#FCFBF7] rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
+                        <i data-lucide="award" class="text-[#630000]"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4" data-t="q2_title">جودة عالية</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed" data-t="q2_desc">اختيار صارم لأفضل أنواع الزبدة والدقيق المحلي.</p>
+                </div>
+                <div class="reveal-up text-center">
+                    <div class="w-16 h-16 bg-[#FCFBF7] rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
+                        <i data-lucide="truck" class="text-[#630000]"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-4" data-t="q3_title">توصيل طازج</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed" data-t="q3_desc">تغليف آمن لضمان سلامة منتجاتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 bg-[#F4F1EA] relative">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="bg-white p-10 md:p-20 shadow-2xl">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-4xl md:text-5xl mb-6" data-t="contact_title">اتصل بنا</h2>
+                    <p class="text-gray-500 font-light" data-t="contact_subtitle">للطلبات المهنية أو الاستفسارات.</p>
+                </div>
+                <form id="order-form" class="space-y-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400" data-t="f_name">الاسم الكامل</label>
+                            <input type="text" required class="w-full border-b border-gray-200 py-3 focus:border-[#630000] outline-none bg-transparent">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400" data-t="f_email">البريد الإلكتروني</label>
+                            <input type="email" required class="w-full border-b border-gray-200 py-3 focus:border-[#630000] outline-none bg-transparent">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400" data-t="f_subject">الموضوع / النوع</label>
+                        <select id="contact-select" class="w-full border-b border-gray-200 py-3 focus:border-[#630000] outline-none bg-transparent">
+                            <!-- Options injected by JS -->
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase tracking-widest font-bold text-gray-400" data-t="f_message">الرسالة</label>
+                        <textarea required class="w-full border-b border-gray-200 py-3 focus:border-[#630000] outline-none bg-transparent h-24 resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-5 bg-black text-white font-bold uppercase tracking-[0.3em] hover:bg-[#630000] transition-all" data-t="f_submit">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-[#630000] opacity-[0.03]"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-[#121212] text-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-16 items-center">
+            <div class="text-center md:text-left">
+                <img src="https://r2-bucket.flowith.net/f/37fca580388d3d45/logo_myzina%25402000x732.png" alt="Mayzina" class="h-10 brightness-0 invert opacity-80 mx-auto md:mx-0 mb-6">
+                <p class="text-xs text-gray-500 font-light uppercase tracking-widest" data-t="footer_tagline">التميز الحرفي في خدمة إبداعك.</p>
+            </div>
+            <div class="flex justify-center space-x-8 text-[10px] uppercase tracking-widest font-semibold">
+                <a href="#" class="hover:text-[#EACF92]">Instagram</a>
+                <a href="#" class="hover:text-[#EACF92]">Facebook</a>
+            </div>
+            <div class="text-center md:text-right text-[10px] text-gray-500 uppercase tracking-widest">
+                <p>© 2026 Mayzina Gâteaux</p>
+                <p class="mt-2" data-t="footer_made">صنع بكل شغف في الجزائر</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Mayzina Gâteaux - Complete Inline Script
+         * Single HTML file version
+         */
+
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        let currentLang = 'fr';
+        let productData = [];
+        let currentVariationId = null;
+
+        const translations = {
+            fr: {
+                nav_heritage: "L'Héritage",
+                nav_catalogue: "Le Catalogue",
+                nav_process: "Notre Savoir-faire",
+                nav_order: "Commander",
+                hero_subtitle: "Maison Fondée sur l'Excellence",
+                hero_title: "L'Art de la Pâte <br><span class=\"italic text-[#EACF92]\">Sublimée</span>",
+                hero_desc: "Des fonds de tartes d'exception, façonnés à la main pour les pâtissiers les plus exigeants.",
+                hero_cta: "Découvrir la Collection",
+                heritage_tag: "Authenticité & Rigueur",
+                heritage_title: "Un secret gardé <br>entre le <span class=\"italic text-[#630000]\">grain et l'eau</span>.",
+                heritage_p1: "Chez <strong>Mayzina Gâteaux</strong>, nous croyons que la perfection réside dans l'équilibre. Chaque fond de tarte est une promesse tenue : celle d'un croquant inimitable qui s'efface pour laisser place à une tendresse beurrée.",
+                heritage_p2: "Nos artisans sélectionnent chaque ingrédient avec une exigence quasi-obsessionnelle, privilégiant les circuits courts et la pureté brute des matières premières.",
+                stat1_val: "Pureté",
+                stat1_label: "Zéro additif chimique",
+                stat2_val: "Patience",
+                stat2_label: "Repos de pâte de 24h",
+                cat_tag: "Variations Gourmandes",
+                cat_title: "La Collection",
+                composition_title: "Compositions d'Exception",
+                quote_btn: "Commander cette variante",
+                q1_title: "Légèreté Inédite",
+                q1_desc: "Un feuilletage maîtrisé qui fond littéralement sous la dent.",
+                q2_title: "Qualité AOP",
+                q2_desc: "Sélection rigoureuse des meilleurs beurres et farines locales.",
+                q3_title: "Livraison Fraîche",
+                q3_desc: "Emballage sécurisé pour garantir l'intégrité de vos produits.",
+                contact_title: "Contactez la Maison",
+                contact_subtitle: "Commandes professionnelles ou renseignements.",
+                f_name: "Nom Complet",
+                f_email: "Email",
+                f_subject: "Sujet / Variante",
+                f_message: "Message",
+                f_submit: "Envoyer ma demande",
+                f_sent: "DEMANDE ENVOYÉE...",
+                footer_tagline: "L'excellence artisanale au service de votre créativité pâtissière.",
+                footer_made: "Fait avec passion en Algérie",
+                opt_custom: "Demande Spéciale"
+            },
+            ar: {
+                nav_heritage: "تراثنا",
+                nav_catalogue: "المجموعة",
+                nav_process: "خبرتنا",
+                nav_order: "طلب الآن",
+                hero_subtitle: "دار تأسست على التميز",
+                hero_title: "فن العجينة <br><span class=\"italic text-[#EACF92]\">الراقية</span>",
+                hero_desc: "قواعد تارت استثنائية، مصنوعة يدوياً لأمهر صانعي الحلويات.",
+                hero_cta: "اكتشف المجموعة",
+                heritage_tag: "الأصالة والدقة",
+                heritage_title: "سر محفوظ <br>بين <span class=\"italic text-[#630000]\">الحبوب والماء</span>.",
+                heritage_p1: "في <strong>ميزينا غاتو</strong>، نؤمن بأن الكمال يكمن في التوازن. كل قاعدة تارت هي وعد يتحقق: قرمشة لا تضاهى تفسح المجال لرقة الزبدة.",
+                heritage_p2: "يختار حرفيونا كل مكون بدقة هوسية، مع تفضيل المواد الخام النقية.",
+                stat1_val: "النقاء",
+                stat1_label: "صفر إضافات كيميائية",
+                stat2_val: "الصبر",
+                stat2_label: "راحة العجين لمدة 24 ساعة",
+                cat_tag: "تنويعات شهية",
+                cat_title: "المجموعة",
+                composition_title: "المكونات",
+                quote_btn: "اطلب هذا النوع",
+                q1_title: "خفة غير مسبوقة",
+                q1_desc: "توريق متقن يذوب حرفياً في الفم.",
+                q2_title: "جودة عالية",
+                q2_desc: "اختيار صارم لأفضل أنواع الزبدة والدقيق المحلي.",
+                q3_title: "توصيل طازج",
+                q3_desc: "تغليف آمن لضمان سلامة منتجاتك.",
+                contact_title: "اتصل بنا",
+                contact_subtitle: "للطلبات المهنية أو الاستفسارات.",
+                f_name: "الاسم الكامل",
+                f_email: "البريد الإلكتروني",
+                f_subject: "الموضوع / النوع",
+                f_message: "الرسالة",
+                f_submit: "إرسال الطلب",
+                f_sent: "تم إرسال الطلب...",
+                footer_tagline: "التميز الحرفي في خدمة إبداعك.",
+                footer_made: "صنع بكل شغف في الجزائر",
+                opt_custom: "طلب خاص"
+            }
+        };
+
+        const productVariations = [
+            {
+                id: "traditionnel",
+                ar: {
+                    title: "الذوق الكلاسيكي",
+                    description: "جوهر خبرتنا. عجينة صابلي بالزبدة النقية ذات ملمس هش، مثالية لجميع إبداعاتك من الحلويات.",
+                    ingredients: ["زبدة", "دقيق القمح", "بيض", "سكر"]
+                },
+                fr: {
+                    title: "Le Traditionnel",
+                    description: "L'essence de notre savoir-faire. Une pâte sablée au beurre pur, texture friable, idéale pour toutes vos créations sucrées.",
+                    ingredients: ["Beurre Pur", "Farine de Blé", "Œufs Frais", "Sucre Glace"]
+                },
+                image: "https://r2-bucket.flowith.net/f/087e4235bf2b20c7/photo_2026-02-25_06-23-10%2540864x1184.jpg",
+                price: "150 DA",
+                size: "24cm / 8cm"
+            },
+            {
+                id: "citron",
+                ar: {
+                    title: "ذوق الليمون",
+                    description: "لمسة منعشة. عجينة غنية ببشر الليمون الطازج لإضفاء حيوية على تارت الفواكه.",
+                    ingredients: ["بشر الليمون", "زبدة", "دقيق", "فانيليا"]
+                },
+                fr: {
+                    title: "Zeste de Citron",
+                    description: "Une note de fraîcheur. Pâte infusée aux zestes de citron frais pour dynamiser vos tartes aux fruits.",
+                    ingredients: ["Zestes Citron", "Beurre", "Farine", "Vanille"]
+                },
+                image: "https://r2-bucket.flowith.net/f/5aa4f5e5b2afa330/Firefly_Gemini_Flash_la_patte_de_fond_de_tarte_a_au_citron_parfum_de_la_patte_sans_fourrage_ajoutt%25C3%25A9_des_in_585397_1%2540864x1184.png",
+                price: "180 DA",
+                size: "24cm / 8cm"
+            },
+            {
+                id: "curcuma",
+                ar: {
+                    title: "الكركم",
+                    description: "لون ذهبي طبيعي ومذاق خفي. مثالية للإبداعات المعاصرة واللمسات الشرقية.",
+                    ingredients: ["كركم نقي", "زبدة", "دقيق القمح", "ملح بحري"]
+                },
+                fr: {
+                    title: "Éclat Curcuma",
+                    description: "Couleur dorée naturelle et saveur subtile. Parfait pour les créations contemporaines et touches orientales.",
+                    ingredients: ["Curcuma Pur", "Beurre", "Farine", "Sel de Mer"]
+                },
+                image: "https://r2-bucket.flowith.net/f/b937529b085f6f2d/Firefly_Gemini_Flash_la_patte_de_fond_de_tarte_a_la_curcuma_parfum_de_la_patte_sans_fourrage_ajoutt%25C3%25A9_des_i_366602%2540864x1184.png",
+                price: "200 DA",
+                size: "24cm / 8cm"
+            },
+            {
+                id: "chocolat",
+                ar: {
+                    title: "شكولاتة داكنة",
+                    description: "لعشاق الكاكاو. عجينة مقرمشة غنية بالكاكاو المر للتحلية القوية والفاخرة.",
+                    ingredients: ["كاكاو خام", "زبدة", "دقيق", "سكر أسمر"]
+                },
+                fr: {
+                    title: "Chocolat Noir",
+                    description: "Pour les amoureux du cacao. Pâte craquante riche en cacao amer pour des entremets puissants.",
+                    ingredients: ["Cacao Brut", "Beurre", "Farine", "Sucre Roux"]
+                },
+                image: "https://r2-bucket.flowith.net/f/4067650b7938b6a7/Firefly_Gemini_Flash_la_patte_de_fond_de_tarte_a_au_chocolat_parfum_de_la_patte_sans_fourrage_ajoutt%25C3%25A9_des_585397%2540864x1184.png",
+                price: "220 DA",
+                size: "24cm / 8cm"
+            },
+            {
+                id: "piment",
+                ar: {
+                    title: "الفلفل الحار",
+                    description: "جرأة فريدة. عجينة مملحة بلمسة فلفل خفيفة، مصممة للمقبلات والحلويات الجريئة.",
+                    ingredients: ["فلفل مدخن", "زبدة", "دقيق", "ملح"]
+                },
+                fr: {
+                    title: "Piment Doux",
+                    description: "Une audace unique. Pâte subtilement relevée, conçue pour les apéritifs et les desserts osés.",
+                    ingredients: ["Piment Fumé", "Beurre", "Farine", "Sel"]
+                },
+                image: "https://r2-bucket.flowith.net/f/cceeac7471a457f0/Firefly_Gemini_Flash_la_patte_de_fond_de_tarte_a_au_piment_parfum_de_la_patte_sans_fourrage_ajoutt%25C3%25A9_des_in_585397%2540864x1184.png",
+                price: "190 DA",
+                size: "24cm"
+            }
+        ];
+
+        // ============= INITIALIZATION =============
+        const initApp = () => {
+            productData = productVariations;
+            initNavigation();
+            initLanguage();
+            initHeroAnimation();
+            initScrollReveals();
+            renderCatalogueBase();
+            initFormHandler();
+            handleNavbarScroll();
+        };
+
+        // ============= NAVIGATION =============
+        const initNavigation = () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('close-menu');
+            const menu = document.getElementById('mobile-menu');
+            const links = menu.querySelectorAll('a');
+
+            const toggleMenu = () => menu.classList.toggle('open');
+
+            menuBtn.onclick = toggleMenu;
+            closeBtn.onclick = toggleMenu;
+            links.forEach(l => l.onclick = toggleMenu);
+        };
+
+        // ============= LANGUAGE =============
+        const initLanguage = () => {
+            const toggleBtn = document.getElementById('lang-toggle');
+            const toggleBtnMobile = document.getElementById('lang-toggle-mobile');
+
+            const toggle = () => {
+                currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+                applyLanguage();
+            };
+
+            if (toggleBtn) toggleBtn.onclick = toggle;
+            if (toggleBtnMobile) toggleBtnMobile.onclick = toggle;
+            
+            applyLanguage();
+        };
+
+        const applyLanguage = () => {
+            const body = document.getElementById('body-main');
+            const isAr = currentLang === 'ar';
+            
+            body.dir = isAr ? 'rtl' : 'ltr';
+            body.classList.toggle('font-arabic', isAr);
+            
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            const contactSelect = document.getElementById('contact-select');
+            if (contactSelect && productData.length > 0) {
+                contactSelect.innerHTML = productData.map(p => {
+                    const label = p[currentLang]?.title || p.id;
+                    return `<option value="${p.id}">${label}</option>`;
+                }).join('') + `<option value="custom">${translations[currentLang].opt_custom}</option>`;
+            }
+
+            const langLabel = document.getElementById('lang-label');
+            if (langLabel) langLabel.innerText = isAr ? 'AR / FR' : 'FR / AR';
+            
+            const langBtnMobile = document.getElementById('lang-toggle-mobile');
+            if (langBtnMobile) langBtnMobile.innerText = isAr ? 'FR' : 'AR';
+
+            updateCatalogueContent();
+        };
+
+        // ============= CATALOGUE =============
+        const renderCatalogueBase = () => {
+            const imagesContainer = document.getElementById('variation-images');
+            const selectorsContainer = document.getElementById('variation-selectors');
+            
+            if (!imagesContainer || !selectorsContainer || productData.length === 0) return;
+
+            selectorsContainer.innerHTML = '';
+            imagesContainer.innerHTML = '';
+
+            productData.forEach((v, index) => {
+                const img = document.createElement('img');
+                img.src = v.image;
+                img.className = `variation-img ${index === 0 ? 'active' : ''}`;
+                img.dataset.id = v.id;
+                img.alt = v.fr.title;
+                imagesContainer.appendChild(img);
+
+                const btn = document.createElement('button');
+                btn.className = `var-selector-btn ${index === 0 ? 'active' : ''}`;
+                btn.dataset.id = v.id;
+                btn.innerHTML = `
+                    <span class="block text-[8px] opacity-40 mb-1">0${index + 1}</span>
+                    <span class="block text-[10px] font-bold uppercase tracking-tighter title-placeholder"></span>
+                `;
+                btn.onclick = () => switchVariation(v.id);
+                selectorsContainer.appendChild(btn);
+            });
+
+            if (!currentVariationId) currentVariationId = productData[0].id;
+            updateCatalogueContent();
+        };
+
+        const updateCatalogueContent = () => {
+            const item = productData.find(v => v.id === currentVariationId);
+            if (!item) return;
+
+            const localized = item[currentLang] || item.fr;
+            
+            const titleEl = document.getElementById('var-title');
+            const descEl = document.getElementById('var-desc');
+            const priceEl = document.getElementById('var-price');
+            const sizeEl = document.getElementById('var-size');
+            const ingredientsEl = document.getElementById('var-ingredients');
+
+            if (titleEl) titleEl.innerText = localized.title;
+            if (descEl) descEl.innerText = localized.description;
+            if (priceEl) priceEl.innerText = item.price;
+            if (sizeEl) sizeEl.innerText = item.size;
+
+            if (ingredientsEl) {
+                ingredientsEl.innerHTML = localized.ingredients
+                    .map(ing => `
+                        <li class="flex items-center space-x-3 rtl:space-x-reverse text-xs text-gray-400 font-light">
+                            <span class="w-1 h-1 bg-[#630000] rounded-full flex-shrink-0"></span>
+                            <span>${ing}</span>
+                        </li>
+                    `).join('');
+            }
+
+            document.querySelectorAll('.var-selector-btn').forEach((btn, idx) => {
+                const p = productData[idx];
+                const pLoc = p[currentLang] || p.fr;
+                const title = pLoc.title;
+                const short = title.split(' ').pop();
+                const placeholder = btn.querySelector('.title-placeholder');
+                if (placeholder) placeholder.innerText = short;
+            });
+        };
+
+        const switchVariation = (id) => {
+            if (id === currentVariationId) return;
+            currentVariationId = id;
+
+            document.querySelectorAll('.variation-img').forEach(img => {
+                img.classList.toggle('active', img.dataset.id === id);
+            });
+
+            document.querySelectorAll('.var-selector-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.id === id);
+            });
+
+            const content = document.getElementById('variation-content');
+            if (content) {
+                gsap.fromTo(content, { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.5 });
+            }
+            
+            updateCatalogueContent();
+        };
+
+        // ============= ANIMATIONS =============
+        const initHeroAnimation = () => {
+            gsap.to("#hero-content", { opacity: 1, y: 0, duration: 1.5, delay: 0.5, ease: "power3.out" });
+        };
+
+        const initScrollReveals = () => {
+            const reveals = [
+                { sel: ".reveal-up", props: { y: 40, opacity: 0 } },
+                { sel: ".reveal-left", props: { x: -40, opacity: 0 } },
+                { sel: ".reveal-right", props: { x: 40, opacity: 0 } }
+            ];
+            reveals.forEach(rev => {
+                gsap.utils.toArray(rev.sel).forEach(el => {
+                    gsap.from(el, {
+                        ...rev.props,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 90%",
+                            toggleActions: "play none none none"
+                        }
+                    });
+                });
+            });
+        };
+
+        const handleNavbarScroll = () => {
+            const nav = document.getElementById('main-nav');
+            if (!nav) return;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }, { passive: true });
+        };
+
+        // ============= FORM =============
+        const initFormHandler = () => {
+            const form = document.getElementById('order-form');
+            if (!form) return;
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button');
+                const originalText = translations[currentLang].f_submit;
+                btn.innerText = translations[currentLang].f_sent;
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+                
+                setTimeout(() => {
+                    form.reset();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50');
+                }, 2000);
+            });
+        };
+
+        // ============= START =============
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+
+</body>
+</html>
